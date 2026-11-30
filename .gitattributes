@@ -1,0 +1,6 @@
+# The .xdc files are the Digilent Arty A7 master constraints file with the
+# used pins uncommented. They are mostly vendor comments, so keep them out
+# of the language statistics; the design itself is Verilog.
+*.xdc linguist-vendored
+# Vivado block designs (ILA / VIO) are tool-generated JSON.
+*.bd  linguist-generated
