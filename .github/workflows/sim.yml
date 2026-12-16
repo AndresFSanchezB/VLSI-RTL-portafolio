@@ -1,0 +1,21 @@
+name: Simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Run every testbench
+        shell: bash
+        run: make sim 2>&1 | tee sim.log
+      - name: Check the IIR self-checking testbench (0 errors)
+        shell: bash
+        run: |
+          grep -E "^Samples checked +: " sim.log
+          grep -Eq "^Errors +: 0$" sim.log

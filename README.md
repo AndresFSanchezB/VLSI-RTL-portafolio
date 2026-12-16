@@ -1,5 +1,7 @@
 # RTL / VLSI Portfolio
 
+[![Simulation](https://github.com/AndresFSanchezB/VLSI-RTL-portafolio/actions/workflows/sim.yml/badge.svg)](https://github.com/AndresFSanchezB/VLSI-RTL-portafolio/actions/workflows/sim.yml)
+
 Digital design projects in Verilog by **Andrés Sánchez Beins**: RTL design, testbenches, fixed-point DSP and FPGA implementation on a Digilent Arty A7-35T with Xilinx Vivado 2024.2.
 
 The projects come from the *Advanced Digital Design* course (Fundación Fulgor). Work from the VLSI block of the UCR / Fundación CRUSA Semiconductor Device Design & Packaging Program will be added as it is completed.
@@ -35,6 +37,8 @@ make sim         # all testbenches
 make iir_check   # one target: led, acc, alu, iir, iir_check
 make clean
 ```
+
+GitHub Actions runs every testbench with Icarus Verilog on each push and fails the build if the IIR self-checking testbench reports any error.
 
 In Vivado, create a project inside `vivado/` (ignored by git) and add the `rtl/`, `tb/`, `constraints/` and `ip/` files of the project you want to build.
 
