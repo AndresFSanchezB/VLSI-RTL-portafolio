@@ -1,13 +1,13 @@
 # Run all testbenches with Icarus Verilog (iverilog 11+):
 #   make sim        -> every project
-#   make iir        -> one project (led, acc, alu, iir, iir_check, uart)
+#   make iir        -> one project (led, acc, alu, iir, iir_check, uart, apb)
 #   make clean
 IVERILOG = iverilog -g2005 -Wall
 BUILD    = build/sim
 
-.PHONY: sim led acc alu iir iir_check uart clean
+.PHONY: sim led acc alu iir iir_check uart apb clean
 
-sim: led acc alu iir iir_check uart
+sim: led acc alu iir iir_check uart apb
 
 $(BUILD):
 	mkdir -p $(BUILD)
@@ -35,6 +35,10 @@ iir_check: | $(BUILD)
 uart: | $(BUILD)
 	$(IVERILOG) -o $(BUILD)/uart.vvp 06-uart-receiver/rtl/uart_receiver.v 06-uart-receiver/tb/tb_uart_receiver.v
 	cd $(BUILD) && vvp -n uart.vvp
+
+apb: | $(BUILD)
+	$(IVERILOG) -o $(BUILD)/apb.vvp 07-apb-timer/rtl/apb_timer.v 07-apb-timer/tb/tb_apb_timer.v
+	cd $(BUILD) && vvp -n apb.vvp
 
 clean:
 	rm -rf build
