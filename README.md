@@ -15,6 +15,7 @@ The projects come from the *Advanced Digital Design* course (Fundación Fulgor).
 | 03 | [4-operation ALU](03-alu-4op) | 16-bit combinational ALU: add, subtract, AND, OR | Directed testbench |
 | 04 | [RTL to block diagram](04-rtl-to-block-diagram) | Block diagram derived from a given Verilog module (muxes, registers, adder, shift-based divide) | Design review |
 | 05 | [IIR filter](05-iir-filter) | Fixed-point direct form I IIR filter, S(8,0) input to S(16,4) output, multiplier-free (arithmetic shifts), worst-case range analysis | **Self-checking testbench**: bit-exact and ideal reference models, 40,372 samples, 0 mismatches |
+| 06 | [UART receiver](06-uart-receiver) | 8N1 receiver with a parameterized baud rate, two-flop input synchronizer and a four-state FSM with mid-bit sampling and start-bit glitch rejection | **Self-checking testbench**: drives two frames and compares each received byte; fails the build on any mismatch |
 
 ## Repository layout
 
@@ -34,11 +35,11 @@ With [Icarus Verilog](https://steveicarus.github.io/iverilog/) 11 or newer:
 
 ```
 make sim         # all testbenches
-make iir_check   # one target: led, acc, alu, iir, iir_check
+make iir_check   # one target: led, acc, alu, iir, iir_check, uart
 make clean
 ```
 
-GitHub Actions runs every testbench with Icarus Verilog on each push and fails the build if the IIR self-checking testbench reports any error.
+GitHub Actions runs every testbench with Icarus Verilog on each push and fails the build if a self-checking testbench (IIR filter, UART receiver) reports any error.
 
 In Vivado, create a project inside `vivado/` (ignored by git) and add the `rtl/`, `tb/`, `constraints/` and `ip/` files of the project you want to build.
 
