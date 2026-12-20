@@ -24,6 +24,12 @@ The first version, simulated with Verilator, had two design bugs that its testbe
 
 The bugs showed up when the testbench was run in Icarus Verilog, a 4-state simulator. In the original testbench the clock register had no initial value, so in Icarus it stayed at X and nothing ran. Verilator turns X into 0, which hid that problem, and the testbench only printed values, so the wrong counts went unnoticed.
 
+## Waveform
+
+![GTKWave capture of a countdown with a load of 5](docs/apb_timer_waves.png)
+
+A load of 5 is written to `0x00`, then a start is written to `0x04`. `count` appears twice, in decimal and as an analog step plot: it goes from 5 to 0, one step per clock, and `timer_done` rises on the next clock, N + 1 clocks after the start write.
+
 ## Verification (`tb/tb_apb_timer.v`)
 
 A self-checking testbench. It drives APB transfers on the falling clock edge and checks:
