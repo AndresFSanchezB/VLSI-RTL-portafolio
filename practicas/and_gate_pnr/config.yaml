@@ -1,0 +1,6 @@
+DESIGN_NAME: and_gate_design
+VERILOG_FILES: dir::and.v    # solo el diseno, nunca el testbench
+CLOCK_PORT: null             # combinacional: sin reloj
+CLOCK_PERIOD: 10             # ns; se usa igual para restringir entradas y salidas en el timing
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 60, 60]     # 60 x 60 um, fijo

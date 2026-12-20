@@ -1,0 +1,25 @@
+digraph "and_gate_design" {
+rankdir="LR";
+remincross=true;
+n1 [ shape=diamond, label="net3", color="black", fontcolor="black"];
+n2 [ shape=diamond, label="net2", color="black", fontcolor="black"];
+n3 [ shape=diamond, label="net1", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="out", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="b", color="black", fontcolor="black"];
+n6 [ shape=octagon, label="a", color="black", fontcolor="black"];
+{ rank="source"; n5; n6;}
+{ rank="sink"; n4;}
+c9 [ shape=record, label="{{<p7> A}|output3\nsky130_fd_sc_hd__clkdlybuf4s25_1|{<p8> X}}",  ];
+c10 [ shape=record, label="{{<p7> A}|input2\nsky130_fd_sc_hd__clkdlybuf4s25_1|{<p8> X}}",  ];
+c11 [ shape=record, label="{{<p7> A}|input1\nsky130_fd_sc_hd__clkdlybuf4s25_1|{<p8> X}}",  ];
+c13 [ shape=record, label="{{<p7> A|<p12> B}|_0_\nsky130_fd_sc_hd__and2_2|{<p8> X}}",  ];
+c13:p8:e -> n1:w [color="black", fontcolor="black", label=""];
+n1:e -> c9:p7:w [color="black", fontcolor="black", label=""];
+c10:p8:e -> n2:w [color="black", fontcolor="black", label=""];
+n2:e -> c13:p7:w [color="black", fontcolor="black", label=""];
+c11:p8:e -> n3:w [color="black", fontcolor="black", label=""];
+n3:e -> c13:p12:w [color="black", fontcolor="black", label=""];
+c9:p8:e -> n4:w [color="black", fontcolor="black", label=""];
+n5:e -> c10:p7:w [color="black", fontcolor="black", label=""];
+n6:e -> c11:p7:w [color="black", fontcolor="black", label=""];
+}

@@ -1,0 +1,9 @@
+# Pasos que el flujo Classic de LibreLane no corre por defecto.
+# Uso: dentro del nix-shell, en la carpeta del diseno:
+#   librelane config.yaml extra.yaml --last-run
+# Se agregan a la ultima corrida (no repite el flujo).
+meta:
+  version: 2
+  flow:
+    - Yosys.EQY   # equivalencia formal: RTL vs netlist final
+    - Magic.RCX   # extraccion RC completa a SPICE, para simulacion post-layout

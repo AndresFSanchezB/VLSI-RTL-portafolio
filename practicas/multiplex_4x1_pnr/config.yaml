@@ -1,0 +1,6 @@
+DESIGN_NAME: mux4x1
+VERILOG_FILES: dir::mux4_1.v
+CLOCK_PORT: null
+CLOCK_PERIOD: 10
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 60, 60]

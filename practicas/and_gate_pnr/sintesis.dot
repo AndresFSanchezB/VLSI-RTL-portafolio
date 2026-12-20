@@ -1,0 +1,13 @@
+digraph "and_gate_design" {
+rankdir="LR";
+remincross=true;
+n1 [ shape=octagon, label="out", color="black", fontcolor="black"];
+n2 [ shape=octagon, label="b", color="black", fontcolor="black"];
+n3 [ shape=octagon, label="a", color="black", fontcolor="black"];
+{ rank="source"; n2; n3;}
+{ rank="sink"; n1;}
+c7 [ shape=record, label="{{<p4> A|<p5> B}|_0_\nsky130_fd_sc_hd__and2_2|{<p6> X}}",  ];
+c7:p6:e -> n1:w [color="black", fontcolor="black", label=""];
+n2:e -> c7:p4:w [color="black", fontcolor="black", label=""];
+n3:e -> c7:p5:w [color="black", fontcolor="black", label=""];
+}

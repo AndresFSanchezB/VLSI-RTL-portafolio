@@ -1,0 +1,6 @@
+# Generated files
+obj_dir/
+*.vcd
+*.out
+# LibreLane runs are hundreds of MB; only final/metrics.json and final/render/*.png were added on purpose
+runs/
