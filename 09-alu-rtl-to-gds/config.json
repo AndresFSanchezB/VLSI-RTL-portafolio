@@ -1,0 +1,8 @@
+{
+    "DESIGN_NAME": "my_alu",
+    "VERILOG_FILES": "dir::rtl/*.v",
+    "CLOCK_PERIOD": 10,
+    "CLOCK_PORT": "clk",
+    "PL_GENERATE_GIF": true
+}
+
