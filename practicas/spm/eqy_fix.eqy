@@ -1,0 +1,40 @@
+
+[script]
+verilog_defines -DPDK_sky130A
+verilog_defines -DSCL_sky130_fd_sc_hd
+verilog_defines -D__librelane__
+verilog_defines -D__pnr__
+
+
+[gold]
+read_verilog -formal -sv /home/raven/my_designs/spm/src/spm.v
+
+[gate]
+read_verilog -formal -sv /home/raven/my_designs/spm/runs/RUN_2026-12-23_23-06-37/72-yosys-eqy/formal_pdk.v /home/raven/my_designs/spm/runs/RUN_2026-12-23_23-06-37/52-openroad-fillinsertion/spm.nl.v
+
+[script]
+hierarchy -top spm
+proc
+prep -top spm -flatten
+
+memory -nomap
+async2sync
+
+[gold]
+write_verilog /home/raven/my_designs/spm/runs/RUN_2026-12-23_23-06-37/72-yosys-eqy/gold.v
+
+[gate]
+write_verilog /home/raven/my_designs/spm/runs/RUN_2026-12-23_23-06-37/72-yosys-eqy/gate.v
+
+[strategy sat]
+use sat
+depth 5
+
+[strategy pdr]
+use sby
+engine abc pdr -rfi
+
+[strategy bitwuzla]
+use sby
+depth 2
+engine smtbmc bitwuzla

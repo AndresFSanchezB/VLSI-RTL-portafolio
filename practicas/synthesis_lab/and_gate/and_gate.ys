@@ -1,0 +1,25 @@
+#Yosys script file
+
+read_verilog and_gate.v
+#(this commnad reads the verilog input file named and_gate.v)
+
+hierarchy -check -top and_gate
+#(this command checks the hierarchy of the design from the top with the top-level module name as and_gate)
+
+proc; opt; fsm; opt; memory; opt
+#(this performs the internal process done by yosys tool as well as map the fsm, and memory block if any are present in the design)
+
+dfflibmap -liberty /home/raven/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+#(this command maps the flip flops present in the design to the standard library)
+
+abc -liberty /home/raven/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+#(this command maps the logic present in the design to the standard library)
+
+clean
+#(this command removes the unused wires if any from the design)
+
+show
+#(this command opens the pictorial of the design)
+
+write_verilog and_gate_netlist.v
+#(this command writes the synthesized gate level netlist in verilog format)

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module uart_receiver
 #(
     parameter integer CLKS_PER_BIT = 217

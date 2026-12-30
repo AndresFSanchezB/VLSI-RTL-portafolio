@@ -23,7 +23,26 @@ Everything was run on Ubuntu (WSL).
 | `down_counter_4bit` | 4-bit synchronous down counter | Behavioral |
 | `ripple_4bitcounter` | 4-bit ripple counter built from T flip-flops | Structural |
 | `uart_receiver` | UART receiver; the testbench sends two bytes and checks them | Behavioral |
-| `apb_timer` | Countdown timer with an APB register interface (load, control, status) | Behavioral |
+| `apb_timer` | Countdown timer with an APB register interface (load, control, status); self-checking testbench | Behavioral |
+| `apb_uart_interface` | APB register bridge to a UART stub that loops the written byte back (no serial line) | Behavioral |
+| `timer_ip_lab` | Loadable countdown timer with a done flag, parameterized width | Behavioral |
+| `soc_debug_lab` | 4-bit ALU connected to a UART stub, with an intentional width mismatch to find with lint and waveforms | Structural |
+
+### Clocks, resets and clock-domain crossing
+
+| Folder | What it shows |
+| --- | --- |
+| `metastability_lab` | A single flip-flop sampling an asynchronous input |
+| `cdc_syncronizer` | Two-flop synchronizer |
+| `multistage_sync` | Two-stage and three-stage synchronizers side by side |
+| `sync_logic_lab` | Reset synchronizer (asynchronous assert, synchronous release) and two-flop data synchronizer under one top |
+| `async_fifo_simple` | 8-entry FIFO with separate write and read clocks. First version: the pointers are binary and cross domains without synchronizers, so it is only valid as a functional simulation |
+| `multiclock_lab` | Clock divider and a plain clock multiplexer (no glitch protection) |
+| `clock_gating_lab` | Flip-flop with and without an AND-gated clock (no latch, so it can glitch) |
+| `low_power_lab` | Counter in three versions: free-running, with enable, and with a modeled power control |
+| `reset_lab` | Synchronous, asynchronous, global and per-domain resets |
+
+RTL simulation does not model metastability; these labs show the structures and their latency.
 
 Each folder has a `runsim.bash` (or `sim.sh`) script that compiles the testbench with Verilator (`--binary --timing --trace`), runs it and opens the waveform in GTKWave:
 
@@ -31,6 +50,15 @@ Each folder has a `runsim.bash` (or `sim.sh`) script that compiles the testbench
 cd uart_receiver
 ./runsim.bash
 ```
+
+---
+
+### Synthesis with Yosys
+
+- `synthesis_lab/and_gate`: commented Yosys script (read, elaborate, map to sky130, write netlist). The netlist in the folder is the generic one, before cell mapping. The Liberty path in the script is local and has to be changed.
+- `4bit_upcounter/counter_synth.v` and `counter_gates.json`: generic-gate netlist of the counter, in Verilog and in JSON (the JSON can be drawn with netlistsvg).
+
+The `mini_soc` lab (ALU, counter and mux) has its own repository: [mini_soc2](https://github.com/AndresFSanchezB/mini_soc2).
 
 ---
 
@@ -60,6 +88,10 @@ Cell counts include the filler, tap and decap cells that the flow inserts. The n
 ### `and_gate_pnr` analysis script
 
 `and_gate_pnr/analisis.sh` gathers the analyses of the latest run into one report: sign-off checks, the critical timing path, power, IR drop and post-layout SPICE at a chosen process corner (`tt`, `ss` or `ff`), plus an optional gate-level simulation with a testbench. The folder also has Graphviz views of the netlist at each stage (RTL, generic synthesis, sky130 synthesis and after place-and-route).
+
+### `spm` equivalence check
+
+`spm/eqy_fix.eqy` is the EQY configuration that compares the `spm` RTL with the netlist after place-and-route. The check passed: EQY proved both designs equivalent. The paths in the file are local.
 
 ### What is not in the repository
 

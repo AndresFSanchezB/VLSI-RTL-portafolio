@@ -14,6 +14,10 @@ module uart_receiver_tb;
     wire       data_ready;
 
     integer rx_count;
+    integer errors;
+
+    // bytes the testbench sends, in order, to compare with what the DUT receives
+    reg [7:0] expected [0:1];
 
     uart_receiver #(
         .CLKS_PER_BIT(CLKS_PER_BIT)
@@ -47,6 +51,10 @@ module uart_receiver_tb;
     //Monitor every received byte
     always @(posedge clk) begin
         if(data_ready) begin
+            if(rx_count < 2 && data_out !== expected[rx_count]) begin
+                errors = errors + 1;
+                $display("MISMATCH: byte %0d = %h, expected %h", rx_count, data_out, expected[rx_count]);
+            end
             rx_count = rx_count +1;
             $display("RX[%0d] @ %t ns = %h", rx_count, $time, data_out);
         end
@@ -56,6 +64,9 @@ module uart_receiver_tb;
         rst_n = 1'b0;
         serial_in = 1'b1;
         rx_count = 0;
+        errors = 0;
+        expected[0] = 8'h3c;
+        expected[1] = 8'h2f;
 
         //reset
         #(10*CLK_PERIODO);
@@ -72,10 +83,10 @@ module uart_receiver_tb;
         $display("Final data_out = %h", data_out);
 
 
-        if(rx_count == 2)
-            $display("Pass: two bytes received succesfully");
+        if(rx_count == 2 && errors == 0)
+            $display("PASS: two bytes received and both match");
         else
-            $display("Fail: Expected 2 bytes, received %0d", rx_count);
+            $fatal(1, "FAIL: received %0d bytes (expected 2), %0d mismatches", rx_count, errors);
 
         #(5*CLK_PERIODO);
         $finish;
