@@ -19,6 +19,7 @@ Projects 01 to 05 come from the *Advanced Digital Design* course (Fundación Ful
 | 07 | [APB countdown timer](07-apb-timer) | Timer peripheral with an AMBA APB register interface (load, control, status); fixes two bugs of the first version, found by changing simulators | **Self-checking testbench**: exact countdown length for several loads, status flags and stop; fails the build on any error |
 | 08 | [Reset and CDC synchronizers](08-reset-cdc-synchronizers) | Reset synchronizer (asynchronous assert, synchronous release), two-flop and three-flop data synchronizers | **Self-checking testbench**: 26 checks of exact latency, short pulses and reset release; fails the build on any error |
 | 09 | [16-bit ALU, RTL to GDS](09-alu-rtl-to-gds) | Registered ALU with eight operations taken to a routed sky130 layout with LibreLane; DRC and LVS clean, timing met at the typical corner and still open at the slow one | **Self-checking testbench**: 16,289 checks against an independent reference model, 0 mismatches |
+| 10 | [APB UART](10-apb-uart) | UART peripheral with AMBA APB registers: bus bridge, transmitter and the receiver of project 06; fixes a double write of the first bridge | **Self-checking testbench**: 264 checks with a protocol-compliant APB master, a line decoder and loopback; fails the build on any error |
 
 ## Repository layout
 
@@ -38,11 +39,11 @@ With [Icarus Verilog](https://steveicarus.github.io/iverilog/) 11 or newer:
 
 ```
 make sim         # all testbenches
-make iir_check   # one target: led, acc, alu, iir, iir_check, uart, apb, sync, alu16
+make iir_check   # one target: led, acc, alu, iir, iir_check, uart, apb, sync, alu16, apb_uart
 make clean
 ```
 
-GitHub Actions runs every testbench with Icarus Verilog on each push and fails the build if a self-checking testbench (IIR filter, UART receiver, APB timer, synchronizers, 16-bit ALU) reports any error.
+GitHub Actions runs every testbench with Icarus Verilog on each push and fails the build if a self-checking testbench (IIR filter, UART receiver, APB timer, synchronizers, 16-bit ALU, APB UART) reports any error.
 
 In Vivado, create a project inside `vivado/` (ignored by git) and add the `rtl/`, `tb/`, `constraints/` and `ip/` files of the project you want to build.
 
